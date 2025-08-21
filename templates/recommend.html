@@ -32,13 +32,15 @@
             </div>
 
             {% if data %}
-                {% for i in data %}
-                    <div class="col-md-3" style="margin-top:30px">
-                        <div class="card">
+                {% for book in data %}
+                    <div class="col-md-4" style="margin-top:30px">
+                        <div class="card" style="background-color:#222; padding:15px; border-radius:12px;">
                             <div class="card-body">
-                                <img class="card-img-top" src="{{ i[2] }}">
-                                <p class="text-white">{{ i[0] }}</p>
-                                <p class="text-white">{{ i[1] }}</p>
+                                <img class="card-img-top" src="{{ book.image }}" style="height:200px; width:auto; margin-bottom:10px;">
+                                <h4 class="text-white">{{ book.title }}</h4>
+                                <p class="text-white"><b>Author:</b> {{ book.author }}</p>
+                                <p class="text-white"><b>Summary:</b> {{ book.summary }}</p>
+                                <p class="text-warning"><b>Why You Should Read:</b> {{ book.why_read }}</p>
 
                             </div>
                         </div>
